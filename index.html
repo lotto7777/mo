@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>바투 보어(Batu Böö) | 모든 신점과 사주의 기원, 몽골 텡그리 뼈점</title>
+  <meta name="description" content="우리가 알던 사주는 껍데기일 뿐이다. 시베리아와 몽골 오르혼 초원에서 시작된 인류 원형 샤머니즘, 대샤먼 바투 보어의 견갑골 뼈점(Dalyn Yas)으로 당신의 2026년 운명을 꿰뚫어 봅니다." />
+  <meta property="og:title" content="바투 보어(Batu Böö) — 몽골 초원의 원형 뼈점 사주" />
+  <meta property="og:description" content="한반도 무속과 명리의 진짜 뿌리, 800년 전 대제국의 운명을 읽던 텡그리 샤머니즘 원형 점술." />
+  <meta property="og:type" content="website" />
+
+  <!-- 고전 명조 & 산세리프 웹폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #080706;
+      --bg-panel: #110f0d;
+      --bg-card: #161310;
+      --border-bronze: rgba(196, 154, 92, 0.28);
+      --border-strong: rgba(212, 168, 102, 0.55);
+      --gold-primary: #d4a866;
+      --gold-bright: #f0cf95;
+      --gold-dim: #8c6d3f;
+      --ember-red: #b83a24;
+      --text-ivory: #ede6da;
+      --text-muted: #9e9384;
+      --text-faint: #665e53;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-ivory);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.72;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* 배경 화톳불 & 초원 밤하늘 캔버스 */
+    #ritual-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* 미세 필름 그레인 질감 오버레이 */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* 모바일 퍼스트 중앙 컨테이너 */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: linear-gradient(180deg, rgba(10, 9, 8, 0.72) 0%, rgba(8, 7, 6, 0.94) 40%, rgba(8, 7, 6, 0.98) 100%);
+      border-left: 1px solid rgba(196, 154, 92, 0.14);
+      border-right: 1px solid rgba(196, 154, 92, 0.14);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.95);
+      padding-bottom: 64px;
+    }
+
+    .serif {
+      font-family: 'Noto Serif KR', serif;
+    }
+
+    /* 상단 의식 헤더 */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(196, 154, 92, 0.16);
+      background: rgba(8, 7, 6, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-primary);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .mongol-vertical {
+      writing-mode: vertical-rl;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      color: var(--gold-dim);
+      user-select: none;
+      line-height: 1;
+    }
+
+    /* 히어로 키아트 섹션 */
+    .hero-section {
+      position: relative;
+      padding: 28px 22px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-bronze);
+      background: radial-gradient(circle at 50% 28%, rgba(184, 58, 36, 0.18) 0%, rgba(212, 168, 102, 0.06) 42%, transparent 75%);
+    }
+
+    .shaman-portrait-frame {
+      position: relative;
+      width: 240px;
+      height: 260px;
+      margin: 0 auto 18px;
+      border-radius: 120px 120px 14px 14px;
+      border: 1px solid var(--border-strong);
+      background: radial-gradient(circle at 50% 65%, #2a1810 0%, #0d0b0a 78%);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(212, 168, 102, 0.12);
+      overflow: hidden;
+    }
+
+    .shaman-portrait-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(8, 7, 6, 0.96) 100%);
+      pointer-events: none;
+    }
+
+    .vertical-seal-left,
+    .vertical-seal-right {
+      position: absolute;
+      top: 36px;
+      writing-mode: vertical-rl;
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      color: rgba(212, 168, 102, 0.45);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .vertical-seal-left { left: 14px; }
+    .vertical-seal-right { right: 14px; }
+
+    .origin-badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border: 1px solid var(--border-strong);
+      background: rgba(212, 168, 102, 0.08);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      margin-bottom: 14px;
+    }
+
+    .hero-headline {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.38;
+      color: var(--text-ivory);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .hero-headline span {
+      color: var(--gold-primary);
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      word-break: keep-all;
+      margin-bottom: 20px;
+    }
+
+    /* 인류학·역사적 기원 카드 */
+    .origin-chronicle {
+      margin: 0 20px 24px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(24, 20, 16, 0.92) 0%, rgba(14, 12, 10, 0.96) 100%);
+      border: 1px solid var(--border-bronze);
+      position: relative;
+    }
+
+    .origin-chronicle::before {
+      content: "ORIGIN OF SHAMANISM · 몽골 원형 계보";
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--gold-dim);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .origin-chronicle p {
+      font-size: 12.8px;
+      color: #c7bdb0;
+      line-height: 1.72;
+      word-break: keep-all;
+    }
+
+    .origin-chronicle strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    /* 사주 입력 폼 */
+    .form-card {
+      margin: 0 20px;
+      padding: 22px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .form-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .form-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+    }
+
+    .input-field,
+    .select-field {
+      width: 100%;
+      padding: 12px 14px;
+      background: #0b0908;
+      border: 1px solid rgba(196, 154, 92, 0.32);
+      color: var(--text-ivory);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus,
+    .select-field:focus {
+      border-color: var(--gold-bright);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gender-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .gender-btn {
+      padding: 11px;
+      background: #0b0908;
+      border: 1px solid rgba(196, 154, 92, 0.28);
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .gender-btn.active {
+      background: rgba(212, 168, 102, 0.16);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .cta-ritual-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 16px;
+      background: linear-gradient(135deg, #9e2f1b 0%, #6e1d10 100%);
+      border: 1px solid var(--gold-bright);
+      color: #fff6e8;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(158, 47, 27, 0.45);
+      transition: transform 0.15s, filter 0.2s;
+    }
+
+    .cta-ritual-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .cta-ritual-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* 의식 로딩 화면 */
+    .ritual-loading {
+      display: none;
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .toli-spinner {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 24px;
+      animation: spinSlow 14s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .ritual-step-text {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 16px;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      min-height: 28px;
+    }
+
+    .ritual-sub-text {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 2px;
+      background: rgba(212, 168, 102, 0.15);
+      margin-top: 24px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--ember-red), var(--gold-bright));
+      transition: width 0.4s ease;
+    }
+
+    /* 결과 리포트 화면 */
+    .result-section {
+      display: none;
+      padding: 20px;
+    }
+
+    .totem-header-card {
+      padding: 22px 18px;
+      background: radial-gradient(circle at 50% 0%, rgba(212, 168, 102, 0.16) 0%, #120f0c 75%);
+      border: 1px solid var(--border-strong);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .totem-svg-box {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 7, 6, 0.85);
+    }
+
+    .pillar-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid var(--border-bronze);
+      font-size: 11.5px;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+      letter-spacing: 0.08em;
+    }
+
+    .totem-name {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .totem-tagline {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 오행 바 차트 */
+    .elements-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(196, 154, 92, 0.18);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .el-item {
+      background: rgba(8, 7, 6, 0.65);
+      padding: 8px 4px;
+      border: 1px solid rgba(196, 154, 92, 0.14);
+    }
+
+    .el-name {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .el-val {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-top: 2px;
+    }
+
+    /* 장별 풀이 블록 */
+    .chapter-card {
+      padding: 20px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-bronze);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .chapter-tag {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--gold-dim);
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .chapter-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .shaman-quote {
+      padding: 12px 14px;
+      background: rgba(184, 58, 36, 0.1);
+      border-left: 2px solid var(--ember-red);
+      font-family: 'Noto Serif KR', serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f4dfc0;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .chapter-body {
+      font-size: 13.8px;
+      color: #d6cec2;
+      line-height: 1.82;
+      word-break: keep-all;
+    }
+
+    .chapter-body p + p {
+      margin-top: 12px;
+    }
+
+    /* 블러 유료 잠금 구간 */
+    .paywall-wrapper {
+      position: relative;
+      margin-top: 8px;
+    }
+
+    .blurred-chapters.locked {
+      filter: blur(6.5px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.62;
+      transition: filter 0.6s ease, opacity 0.6s ease;
+    }
+
+    .paywall-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 34px 18px 20px;
+      background: linear-gradient(180deg, rgba(8, 7, 6, 0.25) 0%, rgba(8, 7, 6, 0.88) 38%, rgba(8, 7, 6, 0.97) 100%);
+      text-align: center;
+    }
+
+    .lock-seal {
+      width: 54px;
+      height: 54px;
+      border: 1px solid var(--gold-bright);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #140f0c;
+      margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(212, 168, 102, 0.25);
+    }
+
+    .paywall-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .paywall-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.68;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .paywall-list {
+      width: 100%;
+      text-align: left;
+      background: rgba(22, 19, 16, 0.95);
+      border: 1px solid var(--border-bronze);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: #d9cfc1;
+    }
+
+    .paywall-list li {
+      list-style: none;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(196, 154, 92, 0.1);
+    }
+
+    .paywall-list li:last-child {
+      border-bottom: none;
+    }
+
+    .paywall-list span {
+      color: var(--gold-primary);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* 결제 모달 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: #14110e;
+      border: 1px solid var(--gold-bright);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
+    }
+
+    .price-tag {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin: 12px 0 6px;
+    }
+
+    .price-orig {
+      font-size: 13px;
+      color: var(--text-faint);
+      text-decoration: line-through;
+      margin-right: 6px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      background: transparent;
+      border: 1px solid rgba(196, 154, 92, 0.35);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      padding: 20px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-faint);
+      border-top: 1px solid rgba(196, 154, 92, 0.12);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 실시간 화톳불·초원 밤하늘 불씨 캔버스 -->
+  <canvas id="ritual-canvas"></canvas>
+  <div class="grain-overlay"></div>
+
+  <div class="app-shell">
+    <!-- 상단 바 -->
+    <header class="top-bar">
+      <div class="brand-mark">
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="15" stroke="#d4a866" stroke-width="1.3" />
+          <circle cx="18" cy="18" r="9" stroke="#8c6d3f" stroke-width="1" stroke-dasharray="2 2" />
+          <path d="M18 3V33M3 18H33" stroke="#d4a866" stroke-width="0.9" opacity="0.6" />
+          <circle cx="18" cy="18" r="3" fill="#b83a24" />
+        </svg>
+        <div>
+          <div class="brand-title">BATU BÖÖ · 바투 보어</div>
+          <div class="brand-sub">TENGRI BONE ORACLE</div>
+        </div>
+      </div>
+      <div class="mongol-vertical" aria-hidden="true">ᠲᠡᠩᠭᠡᠷᠢ ᠪᠥᠭᠡ</div>
+    </header>
+
+    <!-- 메인 랜딩 및 입력 화면 -->
+    <main id="landing-view">
+      <section class="hero-section">
+        <div class="shaman-portrait-frame">
+          <div class="vertical-seal-left" aria-hidden="true">ᠣᠷᠬᠣᠨ ᠤ ᠰᠦᠨᠡᠰᠦ</div>
+          <div class="vertical-seal-right" aria-hidden="true">ᠳᠠᠯᠤᠨ ᠶᠠᠰᠤ</div>
+
+          <!-- 베일과 독수리 깃털 관을 쓴 몽골 대샤먼(Böö) 세밀화 SVG 키아트 -->
+          <svg viewBox="0 0 260 280" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="fireGlow" cx="50%" cy="78%" r="55%">
+                <stop offset="0%" stop-color="#e05a2b" stop-opacity="0.55" />
+                <stop offset="55%" stop-color="#6b2312" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#0a0807" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="robeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#261e18" />
+                <stop offset="100%" stop-color="#0b0908" />
+              </linearGradient>
+              <linearGradient id="bronzeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f3d49b" />
+                <stop offset="50%" stop-color="#b88946" />
+                <stop offset="100%" stop-color="#5e421d" />
+              </linearGradient>
+            </defs>
+
+            <!-- 하단 화톳불 반사광 -->
+            <rect width="260" height="280" fill="url(#fireGlow)" />
+
+            <!-- 배경 텡그리 천체 원반 -->
+            <circle cx="130" cy="112" r="78" fill="none" stroke="#d4a866" stroke-width="0.8" opacity="0.28" />
+            <circle cx="130" cy="112" r="64" fill="none" stroke="#d4a866" stroke-width="0.6" stroke-dasharray="3 4" opacity="0.35" />
+
+            <!-- 독수리 깃털 샤먼 관 (Orgoi Crown) -->
+            <g stroke="#d4a866" stroke-width="1.1" fill="#1b1510">
+              <path d="M130 68 L122 18 L130 26 L138 18 Z" fill="url(#bronzeGrad)" />
+              <path d="M114 72 L92 26 L104 34 L118 68 Z" />
+              <path d="M146 72 L168 26 L156 34 L142 68 Z" />
+              <path d="M100 80 L70 42 L84 48 L106 76 Z" />
+              <path d="M160 80 L190 42 L176 48 L154 76 Z" />
+            </g>
+
+            <!-- 관의 청동 이마 밴드 & 순록 뿔 장식 -->
+            <path d="M94 84 Q130 72 166 84 L162 96 Q130 85 98 96 Z" fill="url(#bronzeGrad)" />
+            <circle cx="130" cy="84" r="6" fill="#b83a24" stroke="#f0cf95" stroke-width="1.2" />
+
+            <!-- 샤먼의 상체 델(Deel) 로브 -->
+            <path d="M44 275 C52 195, 76 168, 102 156 L158 156 C184 168, 208 195, 216 275 Z" fill="url(#robeGrad)" stroke="#6e532c" stroke-width="1" />
+            <!-- 로브 주술 매듭 및 가죽 띠 -->
+            <path d="M92 172 L130 218 L168 172" fill="none" stroke="#8c6d3f" stroke-width="1.5" />
+
+            <!-- 얼굴 윤곽 (어둠 속 음영) -->
+            <path d="M102 95 C102 132, 114 152, 130 155 C146 152, 158 132, 158 95 Z" fill="#17120e" stroke="#7d5f34" stroke-width="1" />
+
+            <!-- 주술 구슬 면사포(Gii Veil) — 눈을 가리는 신비로운 수직 술 -->
+            <g stroke="#d4a866" stroke-width="0.95" opacity="0.82">
+              <line x1="104" y1="93" x2="101" y2="148" />
+              <line x1="110" y1="91" x2="108" y2="154" />
+              <line x1="116" y1="90" x2="115" y2="158" />
+              <line x1="122" y1="89" x2="122" y2="160" />
+              <line x1="128" y1="89" x2="128" y2="161" />
+              <line x1="134" y1="89" x2="134" y2="161" />
+              <line x1="140" y1="89" x2="140" y2="160" />
+              <line x1="146" y1="90" x2="147" y2="158" />
+              <line x1="152" y1="91" x2="154" y2="154" />
+              <line x1="156" y1="93" x2="159" y2="148" />
+            </g>
+
+            <!-- 가슴 위 청동 주술 거울 톨리(Toli) -->
+            <circle cx="130" cy="212" r="24" fill="#1a140e" stroke="url(#bronzeGrad)" stroke-width="2.5" />
+            <circle cx="130" cy="212" r="16" fill="none" stroke="#d4a866" stroke-width="0.9" />
+            <circle cx="130" cy="212" r="5" fill="url(#bronzeGrad)" />
+
+            <!-- 불길에 갈라진 양의 견갑골 뼈점(Dalyn Yas)을 쥔 손 표현 -->
+            <path d="M174 198 C188 192, 206 205, 202 228 C199 244, 184 252, 174 246 C168 232, 168 212, 174 198 Z" fill="#231c15" stroke="#d4a866" stroke-width="1.2" />
+            <path d="M182 208 L192 222 L185 234 M192 222 L198 226" stroke="#e05a2b" stroke-width="1.3" fill="none" />
+          </svg>
+        </div>
+
+        <div class="origin-badge">시베리아 · 몽골 알타이 원형 샤머니즘</div>
+        <h1 class="hero-headline">
+          우리가 알던 사주는 <span>껍데기</span>일 뿐이다.<br />
+          모든 신점의 기원, 초원의 원형 뼈점
+        </h1>
+        <p class="hero-desc">
+          ‘샤먼(Šaman)’이라는 말조차 북방 몽골·시베리아 유목민의 언어에서 태어났다. 한반도로 건너와 유교와 한자로 순화되기 전, 800년 전 대제국의 칸(Khan)들이 전쟁과 생사를 묻던 <strong>몽골 대샤먼 바투 보어(Batu Böö)</strong>의 원형 명리를 마주하라.
+        </p>
+      </section>
+
+      <!-- 몽골 샤머니즘 기원 서사 -->
+      <section class="origin-chronicle">
+        <p>
+          한반도 무속의 방울과 부채, 그리고 생년월일로 운명을 읽는 동양 명리학의 가장 깊은 뿌리는 <strong>몽골 오르혼 계곡과 바이칼 호수의 ‘텡그리(푸른 하늘) 신앙’</strong>에 닿아 있다. 초원의 샤먼들은 양의 견갑골을 불에 태워 갈라지는 균열로 하늘의 뜻을 읽는 <strong>달린 야스(Dalyn Yas)</strong>와 <strong>청동 거울(Toli)</strong>을 통해 인간의 타고난 수호 정령과 피해야 할 살(煞)을 꿰뚫어 보았다.
+        </p>
+      </section>
+
+      <!-- 생년월일 입력 폼 -->
+      <section class="form-card">
+        <h2 class="form-title">텡그리의 뼈점에 생년월일을 올리다</h2>
+        <p class="form-subtitle">태어난 날의 천체 궤적과 수호 토템을 먼저 무료로 확인합니다</p>
+
+        <div class="input-group">
+          <label class="input-label" for="user-name">이름 (또는 부를 호칭)</label>
+          <input type="text" id="user-name" class="input-field" placeholder="예: 김도윤" maxlength="12" />
+        </div>
+
+        <div class="grid-2">
+          <div class="input-group">
+            <label class="input-label" for="birth-date">생년월일 (양력)</label>
+            <input type="date" id="birth-date" class="input-field" value="1998-08-15" min="1940-01-01" max="2015-12-31" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="birth-time">태어난 시간</label>
+            <select id="birth-time" class="select-field">
+              <option value="unknown">모름 (초원 정오 기준)</option>
+              <option value="00">자시 (23:30 ~ 01:29)</option>
+              <option value="02">축시 (01:30 ~ 03:29)</option>
+              <option value="04">인시 (03:30 ~ 05:29)</option>
+              <option value="06">묘시 (05:30 ~ 07:29)</option>
+              <option value="08">진시 (07:30 ~ 09:29)</option>
+              <option value="10">사시 (09:30 ~ 11:29)</option>
+              <option value="12" selected>오시 (11:30 ~ 13:29)</option>
+              <option value="14">미시 (13:30 ~ 15:29)</option>
+              <option value="16">신시 (15:30 ~ 17:29)</option>
+              <option value="18">유시 (17:30 ~ 19:29)</option>
+              <option value="20">술시 (19:30 ~ 21:29)</option>
+              <option value="22">해시 (21:30 ~ 23:29)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">성별</label>
+          <div class="gender-toggle">
+            <button type="button" class="gender-btn active" data-gender="male" onclick="selectGender('male', this)">남성 (乾)</button>
+            <button type="button" class="gender-btn" data-gender="female" onclick="selectGender('female', this)">여성 (坤)</button>
+          </div>
+        </div>
+
+        <button type="button" class="cta-ritual-btn" onclick="startRitual()">
+          초원의 뼈점 의식 시작하기 (무료 맛보기)
+        </button>
+      </section>
+    </main>
+
+    <!-- 의식 진행 로딩 화면 -->
+    <section id="loading-view" class="ritual-loading">
+      <div class="toli-spinner">
+        <svg viewBox="0 0 120 120" width="110" height="110">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#d4a866" stroke-width="1.5" />
+          <circle cx="60" cy="60" r="44" fill="none" stroke="#8c6d3f" stroke-width="1" stroke-dasharray="4 3" />
+          <polygon points="60,12 102,84 18,84" fill="none" stroke="#d4a866" stroke-width="1.1" opacity="0.7" />
+          <polygon points="60,108 102,36 18,36" fill="none" stroke="#b83a24" stroke-width="1.1" opacity="0.8" />
+          <circle cx="60" cy="60" r="8" fill="#161310" stroke="#f0cf95" stroke-width="1.5" />
+        </svg>
+      </div>
+      <div id="ritual-step" class="ritual-step-text">화톳불에 노간주나무 향(Arsa)을 피우는 중...</div>
+      <div id="ritual-sub" class="ritual-sub-text">당신의 생년월일을 오르혼 초원의 천체 궤적과 대조하고 있습니다</div>
+      <div class="progress-track">
+        <div id="ritual-progress" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- 결과 리포트 화면 -->
+    <section id="result-view" class="result-section">
+      <div class="totem-header-card">
+        <div id="totem-svg-container" class="totem-svg-box"></div>
+        <div id="pillar-badge" class="pillar-pill">을축일주 · 붉은 대지의 바람</div>
+        <h2 id="totem-title" class="totem-name">회색 초원 늑대 (Börte Chino)</h2>
+        <p id="totem-tagline" class="totem-tagline">겉은 침묵하는 설원이나, 속에는 사냥감을 놓치지 않는 야성을 품은 명</p>
+
+        <div class="elements-box" id="elements-grid"></div>
+      </div>
+
+      <!-- 제1장: 무료 공개 구간 -->
+      <article class="chapter-card">
+        <div class="chapter-tag">CHAPTER 01 · 무료 원형 감명</div>
+        <h3 class="chapter-title" id="ch1-title">텡그리가 빚은 너의 뼈대와 숨겨진 본성</h3>
+        <div class="shaman-quote" id="ch1-quote"></div>
+        <div class="chapter-body" id="ch1-body"></div>
+      </article>
+
+      <!-- 제2장 ~ 제5장: 유료 블러 잠금 구간 -->
+      <div class="paywall-wrapper">
+        <div id="blurred-chapters" class="blurred-chapters locked">
+          <article class="chapter-card">
+            <div class="chapter-tag">CHAPTER 02 · 2026 병오년 횡재와 악연</div>
+            <h3 class="chapter-title">네 지갑을 찢고 들어올 큰돈과 반드시 끊어내야 할 인연</h3>
+            <div class="shaman-quote" id="ch2-quote"></div>
+            <div class="chapter-body" id="ch2-body"></div>
+          </article>
+
+          <article class="chapter-card">
+            <div class="chapter-tag">CHAPTER 03 · 천직과 재물의 궤적</div>
+            <h3 class="chapter-title">너는 남의 울타리 안에서 부자가 될 팔자인가, 판을 짜야 할 팔자인가</h3>
+            <div class="chapter-body" id="ch3-body"></div>
+          </article>
+
+          <article class="chapter-card">
+            <div class="chapter-tag">CHAPTER 04 · 초원의 비방(秘方)</div>
+            <h3 class="chapter-title">악운의 살을 꺾고 대운을 끌어당기는 수호 방위와 개운법</h3>
+            <div class="chapter-body" id="ch4-body"></div>
+          </article>
+        </div>
+
+        <!-- 잠금 해제 오버레이 -->
+        <div id="paywall-overlay" class="paywall-overlay">
+          <div class="lock-seal">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0cf95" stroke-width="1.6">
+              <rect x="5" y="11" width="14" height="10" rx="1" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              <circle cx="12" cy="16" r="1.5" fill="#b83a24" stroke="none" />
+            </svg>
+          </div>
+          <h3 class="paywall-title">여기서부터는 복채를 올리고 열어야 하는 하늘의 비밀이다</h3>
+          <p class="paywall-desc">
+            달린 야스(양의 견갑골)에 나타난 균열이 네 올해 재물의 구멍과 피해야 할 사람의 특징까지 선명히 가리키고 있다.
+          </p>
+          <ul class="paywall-list">
+            <li><span>제2장</span> 2026년 음력 몇 월에 큰돈이 들고 나가는지 (조심할 성씨·인연)</li>
+            <li><span>제3장</span> 네 사주 원국에 박힌 진짜 업(業)과 재물이 모이는 구조</li>
+            <li><span>제4장</span> 바투 보어가 내리는 맞춤 액막이 개운법 & 수호 방위</li>
+          </ul>
+          <button type="button" class="cta-ritual-btn" onclick="openPayModal()">
+            복채 봉헌하고 전체 괘 열기 (14,900원)
+          </button>
+          <button type="button" class="secondary-btn" onclick="resetForm()">
+            다른 생년월일 다시 보기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      BATU BÖÖ · TENGRI SHAMANISM ORACLE<br />
+      본 풀이 결과는 몽골·시베리아 원형 샤머니즘 세계관과 전통 명리 데이터를 결합한 콘텐츠입니다.
+    </footer>
+  </div>
+
+  <!-- 복채 결제 모달 -->
+  <div id="pay-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="origin-badge">바투 보어 원형 뼈점 전체 풀이</div>
+      <h3 class="serif" style="font-size: 19px; color: var(--text-ivory);">하늘의 봉인을 해제하시겠습니까?</h3>
+      <div class="price-tag"><span class="price-orig">29,000원</span>14,900원</div>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px;">
+        결제 즉시 제2장~제4장의 모든 블러 잠금이 해제되며, 평생 소장하여 다시 읽을 수 있습니다.
+      </p>
+
+      <!-- 실제 서비스 시 이 버튼을 포트원(PortOne) / 토스페이먼츠 호출 함수로 연결 -->
+      <button type="button" class="cta-ritual-btn" onclick="unlockFullReport()">
+        결제 완료 및 전체 점사 즉시 해금하기
+      </button>
+      <button type="button" class="secondary-btn" onclick="closePayModal()">
+        닫기
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * [실제 Gemini AI 연동 설정]
+     * Cloudflare Workers에 worker.js를 배포한 뒤 발급된 URL을 아래에 넣으면
+     * 내장 엔진 대신 실시간 Gemini AI가 맞춤형 5,000자 점사를 생성합니다.
+     * 비워두면 내장 정밀 만세력·토템 엔진이 즉시 작동합니다.
+     */
+    const GEMINI_WORKER_URL = "";
+
+    let selectedGender = "male";
+    let currentAnalysis = null;
+
+    function selectGender(gender, btn) {
+      selectedGender = gender;
+      document.querySelectorAll(".gender-btn").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    /* =====================================================================
+       1. 실시간 60갑자(일주·연주) 및 오행·몽골 초원 수호 토템 연산 엔진
+       ===================================================================== */
+    const CHEONGAN = ["갑(甲)", "을(乙)", "병(丙)", "정(丁)", "무(戊)", "기(己)", "경(庚)", "신(辛)", "임(壬)", "계(癸)"];
+    const JIJI = ["자(子)", "축(丑)", "인(寅)", "묘(卯)", "진(辰)", "사(巳)", "오(午)", "미(未)", "신(申)", "유(酉)", "술(戌)", "해(亥)"];
+    const STEM_EL = ["목", "목", "화", "화", "토", "토", "금", "금", "수", "수"];
+    const BRANCH_EL = ["수", "토", "목", "목", "토", "화", "화", "토", "금", "금", "토", "수"];
+
+    const TOTEMS = {
+      "목": {
+        name: "회색 초원 늑대 (Börte Chino)",
+        tagline: "겉은 침묵하는 설원이나, 속에는 사냥감을 놓치지 않는 야성을 품은 명",
+        svg: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#f0cf95" stroke-width="1.8">
+                <path d="M16 14 L22 30 L14 42 L32 54 L50 42 L42 30 L48 14 L36 24 L28 24 Z" />
+                <path d="M24 35 L28 37 M40 35 L36 37 M32 42 L32 48" stroke="#b83a24" stroke-width="2" />
+              </svg>`,
+        vocation: "남의 규칙대로 움직이는 조직의 부속품이 아니라, 스스로 영역을 개척하고 판을 지배하는 사업·기획·독립 프로젝트"
+      },
+      "화": {
+        name: "알타이 검독수리 (Bürküt)",
+        tagline: "구름 위에서 대지를 굽어보며 단 한 번의 활강으로 판도를 뒤집는 명",
+        svg: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#f0cf95" stroke-width="1.8">
+                <path d="M8 26 C20 16, 28 22, 32 30 C36 22, 44 16, 56 26 L44 38 L32 50 L20 38 Z" />
+                <path d="M32 30 L32 44" stroke="#b83a24" stroke-width="2" />
+              </svg>`,
+        vocation: "대중의 시선과 에너지를 끌어모으는 콘텐츠·미디어·브랜딩·리더십 및 고부가가치 중개 분야"
+      },
+      "토": {
+        name: "타이가 검은 곰 (Khüren Baavgai)",
+        tagline: "폭풍우가 몰아쳐도 산처럼 흔들리지 않고 끝내 모든 것을 거머쥐는 명",
+        svg: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#f0cf95" stroke-width="1.8">
+                <circle cx="18" cy="20" r="6" /><circle cx="46" cy="20" r="6" />
+                <path d="M16 26 C14 44, 22 52, 32 52 C42 52, 50 44, 48 26 Z" />
+                <circle cx="32" cy="40" r="4" stroke="#b83a24" />
+              </svg>`,
+        vocation: "부동산·자산 축적·실물 기반 비즈니스 및 큰 자본과 신뢰를 다루는 중장기 투자·경영"
+      },
+      "금": {
+        name: "홉스골 흰 순록 (Tsagaan Buga)",
+        tagline: "얼어붙은 밤하늘의 뿔로 어둠을 가르고 길을 여는 예리한 직관의 명",
+        svg: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#f0cf95" stroke-width="1.8">
+                <path d="M24 34 L16 14 M20 22 L12 20 M40 34 L48 14 M44 22 L52 20" />
+                <path d="M22 34 L32 52 L42 34 Z" />
+                <circle cx="32" cy="41" r="2.5" fill="#b83a24" stroke="none" />
+              </svg>`,
+        vocation: "정밀한 분석, 기술·금융·법률·데이터 기반 의사결정 및 남들이 보지 못하는 틈새를 찌르는 전문직"
+      },
+      "수": {
+        name: "오르혼 살무사 (Khor Mogoi)",
+        tagline: "깊은 강물 아래 숨어 시기를 기다리다 결정적 순간에 급소를 꿰뚫는 명",
+        svg: `<svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#f0cf95" stroke-width="1.8">
+                <path d="M32 12 C44 18, 20 28, 36 38 C46 44, 24 50, 32 54" />
+                <circle cx="32" cy="14" r="3" fill="#b83a24" stroke="none" />
+              </svg>`,
+        vocation: "정보의 흐름을 읽는 트레이딩·전략 기획·해외 무역·심리 및 무형의 가치를 수익화하는 비즈니스"
+      }
+    };
+
+    function calculateSaju(dateStr, timeVal, gender, rawName) {
+      const name = rawName.trim() || "그대";
+      const [y, m, d] = dateStr.split("-").map(Number);
+
+      // 1900-01-01 = 갑술(index 10) 기준 정확한 일주 계산
+      const baseUtc = Date.UTC(1900, 0, 1);
+      const targetUtc = Date.UTC(y, m - 1, d);
+      const diffDays = Math.floor((targetUtc - baseUtc) / 86400000);
+      const dayIdx = ((10 + diffDays) % 60 + 60) % 60;
+      const dayStemIdx = dayIdx % 10;
+      const dayBranchIdx = dayIdx % 12;
+
+      // 입춘(2월 4일) 기준 연주 계산
+      const adjYear = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+      const yearIdx = ((adjYear - 4) % 60 + 60) % 60;
+      const yearStemIdx = yearIdx % 10;
+      const yearBranchIdx = yearIdx % 12;
+
+      // 월주 근사 계산
+      const monthBranchIdx = (m + 1) % 12;
+      const monthStemIdx = (yearStemIdx * 2 + m) % 10;
+
+      // 오행 카운트
+      const elCounts = { "목": 0, "화": 0, "토": 0, "금": 0, "수": 0 };
+      [dayStemIdx, yearStemIdx, monthStemIdx].forEach(i => elCounts[STEM_EL[i]]++);
+      [dayBranchIdx, yearBranchIdx, monthBranchIdx].forEach(i => elCounts[BRANCH_EL[i]]++);
+
+      if (timeVal !== "unknown") {
+        const hourBranchIdx = Math.floor(((Number(timeVal) + 1) % 24) / 2);
+        elCounts[BRANCH_EL[hourBranchIdx]]++;
+      }
+
+      const dayEl = STEM_EL[dayStemIdx];
+      const totem = TOTEMS[dayEl];
+      const iljuName = CHEONGAN[dayStemIdx].slice(0, 1) + JIJI[dayBranchIdx].slice(0, 1) + "일주";
+      const yeonjuName = CHEONGAN[yearStemIdx].slice(0, 1) + JIJI[yearBranchIdx].slice(0, 1) + "년생";
+
+      // 가장 부족한 오행 찾기
+      let weakEl = "수";
+      let minVal = 99;
+      for (const [k, v] of Object.entries(elCounts)) {
+        if (v < minVal) {
+          minVal = v;
+          weakEl = k;
+        }
+      }
+
+      const directionMap = {
+        "목": "동쪽(새벽 푸른 바람이 트는 방위)",
+        "화": "남쪽(정오의 태양과 화톳불이 타오르는 방위)",
+        "토": "중앙 및 남서쪽(대지의 기운이 응집되는 방위)",
+        "금": "서쪽(서리가 내리고 칼날이 벼려지는 방위)",
+        "수": "북쪽(바이칼의 깊은 물과 고요가 머무는 방위)"
+      };
+
+      return {
+        name,
+        y, m, d,
+        genderLabel: gender === "male" ? "사내" : "여인",
+        iljuName,
+        yeonjuName,
+        dayEl,
+        weakEl,
+        elCounts,
+        totem,
+        luckyDir: directionMap[weakEl]
+      };
+    }
+
+    /* =====================================================================
+       2. 의식 로딩 및 리포트 렌더링
+       ===================================================================== */
+    function startRitual() {
+      const dateStr = document.getElementById("birth-date").value;
+      if (!dateStr) {
+        alert("생년월일을 먼저 입력해 주십시오.");
+        return;
+      }
+
+      const timeVal = document.getElementById("birth-time").value;
+      const rawName = document.getElementById("user-name").value;
+      currentAnalysis = calculateSaju(dateStr, timeVal, selectedGender, rawName);
+
+      document.getElementById("landing-view").style.display = "none";
+      document.getElementById("result-view").style.display = "none";
+      document.getElementById("loading-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      const steps = [
+        { pct: 28, title: "화톳불에 노간주나무 향(Arsa)을 피우는 중...", sub: `${currentAnalysis.y}년 ${currentAnalysis.m}월 ${currentAnalysis.d}일의 천체 좌표를 엽니다` },
+        { pct: 64, title: "양의 견갑골(Dalyn Yas)을 불길에 달구는 중...", sub: `${currentAnalysis.iljuName}의 뼈대에 새겨진 수호 정령을 불러냅니다` },
+        { pct: 100, title: "대샤먼 바투 보어가 뼈의 균열을 읽었습니다.", sub: "텡그리의 전언을 해독합니다..." }
+      ];
+
+      const bar = document.getElementById("ritual-progress");
+      const stepEl = document.getElementById("ritual-step");
+      const subEl = document.getElementById("ritual-sub");
+
+      bar.style.width = "8%";
+      setTimeout(() => {
+        bar.style.width = steps[0].pct + "%";
+        stepEl.textContent = steps[0].title;
+        subEl.textContent = steps[0].sub;
+      }, 300);
+
+      setTimeout(() => {
+        bar.style.width = steps[1].pct + "%";
+        stepEl.textContent = steps[1].title;
+        subEl.textContent = steps[1].sub;
+      }, 1450);
+
+      setTimeout(() => {
+        bar.style.width = steps[2].pct + "%";
+        stepEl.textContent = steps[2].title;
+        subEl.textContent = steps[2].sub;
+      }, 2600);
+
+      setTimeout(async () => {
+        await renderResult(currentAnalysis);
+        document.getElementById("loading-view").style.display = "none";
+        document.getElementById("result-view").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 3500);
+    }
+
+    async function renderResult(data) {
+      document.getElementById("totem-svg-container").innerHTML = data.totem.svg;
+      document.getElementById("pillar-badge").textContent = `${data.yeonjuName} · ${data.iljuName} (${data.dayEl}의 정령)`;
+      document.getElementById("totem-title").textContent = data.totem.name;
+      document.getElementById("totem-tagline").textContent = data.totem.tagline;
+
+      // 오행 그리드 렌더링
+      const elGrid = document.getElementById("elements-grid");
+      elGrid.innerHTML = Object.entries(data.elCounts).map(([el, cnt]) => `
+        <div class="el-item">
+          <div class="el-name">${el} 정령</div>
+          <div class="el-val">${cnt}</div>
+        </div>
+      `).join("");
+
+      // 제1장 무료 감명 텍스트
+      document.getElementById("ch1-quote").textContent =
+        `“껍데기뿐인 한자 풀이는 치워라, ${data.name}. 네 뼈에 새겨진 ${data.totem.name}의 울음소리가 이미 네 지난 세월을 다 말해주고 있다.”`;
+
+      document.getElementById("ch1-body").innerHTML = `
+        <p>너는 ${data.y}년 ${data.m}월 ${data.d}일, 초원의 <strong>‘${data.dayEl}(${data.iljuName})’</strong> 기운을 타고난 ${data.genderLabel}다. 남들 앞에서는 둥글게 웃으며 맞춰주는 척하지만, 머릿속으로는 이미 상대의 속내와 이득, 그리고 언제 등을 돌려야 할지까지 계산을 끝내놓는 냉정한 승부사다.</p>
+        <p>특히 네 사주 원국에는 <strong>‘${data.weakEl}’의 기운이 메말라 있어</strong>, 가까운 사람에게조차 진짜 속마음을 들키지 않으려 스스로 성벽을 쌓는 습성이 박혀 있다. 최근 1~2년 사이 믿었던 인연에게 실망하거나, 혼자 모든 짐을 짊어지고 새벽까지 잠들지 못한 날이 적지 않았을 것이다.</p>
+        <p>남 밑에서 시키는 일만 하며 얌전히 늙어갈 팔자가 아니다. 네 안의 ${data.totem.name}은 지금 좁은 우리를 부수고 나올 시기를 노리고 있다.</p>
+      `;
+
+      // 제2장~제4장 유료 감명 텍스트 (초기엔 블러 처리)
+      document.getElementById("ch2-quote").textContent =
+        `“2026년 붉은 말의 해(병오년), 불길이 초원을 덮칠 때 네 지갑으로 굴러들어올 횡재와 네 발목을 잡을 독사를 똑똑히 보아라.”`;
+
+      document.getElementById("ch2-body").innerHTML = `
+        <p><strong>[재물운의 분기점]</strong> 올해 음력 5월과 9월 사이, 기존에 하던 방식이 아닌 새로운 판에서 목돈이 움직이는 괘가 열렸다. 다만 들어오는 돈만큼 주변에서 숟가락을 얹으려는 기운이 강하니, <strong>‘동업’이나 ‘보증’, ‘감정에 기댄 금전 거래’</strong>는 쇠말뚝을 박듯 단호히 끊어내야 한다.</p>
+        <p><strong>[피해야 할 악연의 신호]</strong> 처음 만났을 때 지나치게 너의 비위를 맞추며 큰 수익을 약속하는 자, 특히 화(火) 기운이 과해 말이 빠르고 허세가 섞인 인연은 네 재물을 갉아먹는 흉살이다.</p>
+      `;
+
+      document.getElementById("ch3-body").innerHTML = `
+        <p>네 뼈점에 새겨진 천직의 궤적은 <strong>‘${data.totem.vocation}’</strong>에 있다. 고정된 월급에 만족하려 들면 오히려 건강과 의욕이 꺾이고, 내 이름과 판단으로 승부를 걸 때 비로소 텡그리의 바람이 네 등 뒤에서 불어온다.</p>
+        <p>특히 올해 하반기부터는 혼자 모든 실무를 껴안기보다, 시스템과 타인의 손을 빌려 레버리지를 일으키는 구조로 전환해야 큰 재물이 고인다.</p>
+      `;
+
+      document.getElementById("ch4-body").innerHTML = `
+        <p><strong>1. 수호 방위:</strong> 중요한 계약이나 새로운 시작을 앞두었을 때는 <strong>${data.luckyDir}</strong>을 등지거나 그 방향으로 첫 발을 내디뎌라. 네 사주에 부족한 ‘${data.weakEl}’의 정령을 보충해 판단의 흐림을 막아준다.</p>
+        <p><strong>2. 초원의 정화 비방:</strong> 큰 결정 전날 밤에는 붉은색 소품과 소란스러운 술자리를 멀리하고, 어두운 공간에서 찬물 한 잔을 앞에 둔 채 10분간 침묵하며 머릿속 잡음을 가라앉혀라. 그것이 몽골 샤먼들이 톨리(청동 거울)를 닦아 신탁을 받던 현대의 비방이다.</p>
+      `;
+
+      // 만약 Cloudflare Worker URL이 설정되어 있다면 실시간 Gemini AI 풀 리포트로 교체
+      if (GEMINI_WORKER_URL) {
+        try {
+          const res = await fetch(GEMINI_WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+          });
+          if (res.ok) {
+            const aiData = await res.json();
+            if (aiData.ch1) document.getElementById("ch1-body").innerHTML = aiData.ch1;
+            if (aiData.ch2) document.getElementById("ch2-body").innerHTML = aiData.ch2;
+            if (aiData.ch3) document.getElementById("ch3-body").innerHTML = aiData.ch3;
+            if (aiData.ch4) document.getElementById("ch4-body").innerHTML = aiData.ch4;
+          }
+        } catch (err) {
+          console.warn("AI 백엔드 연결 대기 중 — 내장 엔진 결과 표시:", err);
+        }
+      }
+    }
+
+    function openPayModal() {
+      document.getElementById("pay-modal").style.display = "flex";
+    }
+
+    function closePayModal() {
+      document.getElementById("pay-modal").style.display = "none";
+    }
+
+    function unlockFullReport() {
+      closePayModal();
+      document.getElementById("paywall-overlay").style.display = "none";
+      document.getElementById("blurred-chapters").classList.remove("locked");
+    }
+
+    function resetForm() {
+      document.getElementById("paywall-overlay").style.display = "flex";
+      document.getElementById("blurred-chapters").classList.add("locked");
+      document.getElementById("result-view").style.display = "none";
+      document.getElementById("landing-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =====================================================================
+       3. 화톳불 & 몽골 밤하늘 불씨 파티클 캔버스 애니메이션
+       ===================================================================== */
+    (function initRitualCanvas() {
+      const canvas = document.getElementById("ritual-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h;
+      const embers = [];
+      const stars = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      for (let i = 0; i < 55; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * (h * 0.65),
+          r: Math.random() * 1.2 + 0.3,
+          alpha: Math.random() * 0.6 + 0.2
+        });
+      }
+
+      for (let i = 0; i < 32; i++) {
+        embers.push({
+          x: w * 0.5 + (Math.random() - 0.5) * 280,
+          y: h + Math.random() * 150,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: -(Math.random() * 1.1 + 0.45),
+          size: Math.random() * 2.2 + 0.8,
+          life: Math.random()
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        // 밤하늘 그라데이션
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, "#050507");
+        sky.addColorStop(0.55, "#0b0908");
+        sky.addColorStop(1, "#180c08");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // 북방 밤하늘 별빛
+        stars.forEach(s => {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 224, 195, ${s.alpha})`;
+          ctx.fill();
+        });
+
+        // 하단 화톳불 은은한 잔광
+        const glow = ctx.createRadialGradient(w * 0.5, h * 0.96, 10, w * 0.5, h * 0.96, Math.max(w, h) * 0.55);
+        glow.addColorStop(0, "rgba(196, 62, 28, 0.22)");
+        glow.addColorStop(0.5, "rgba(140, 82, 32, 0.07)");
+        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // 솟아오르는 불씨(Ember)
+        embers.forEach(e => {
+          e.x += e.vx + Math.sin(e.y * 0.015) * 0.25;
+          e.y += e.vy;
+          e.life -= 0.003;
+
+          if (e.y < -20 || e.life <= 0) {
+            e.x = w * 0.5 + (Math.random() - 0.5) * 320;
+            e.y = h + 10;
+            e.life = 1;
+          }
+
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(242, 162, 78, ${e.life * 0.65})`;
+          ctx.fill();
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    })();
+  </script>
+</body>
+</html>
